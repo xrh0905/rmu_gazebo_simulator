@@ -1,4 +1,4 @@
-world: "rmuc_2025"
+world: "rmul_2027"
 
 robots:
 
@@ -61,3 +61,21 @@ robots:
     #   y_pose: "6.45"
     #   z_pose: "0.28"
     #   yaw: "3.14"
+
+  rmul_2027:
+    # Field frame: south-west inner corner = (0,0), +x east, +y north.
+    # Red pose matches rmul_2027_field maps/rmul_2027/scenario.json;
+    # blue is the point-symmetric copy (12 - x, 8 - y).
+    - name: "red_standard_robot1"
+      color: "red"
+      x_pose: "1.25"
+      y_pose: "6.75"
+      z_pose: "0.28"
+      yaw: "0.0"
+
+    - name: "blue_standard_robot1"
+      color: "blue"
+      x_pose: "10.75"
+      y_pose: "1.25"
+      z_pose: "0.28"
+      yaw: "3.14159"

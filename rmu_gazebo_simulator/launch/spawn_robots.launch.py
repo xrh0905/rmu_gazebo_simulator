@@ -17,11 +17,10 @@ import os
 import yaml
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import ExecuteProcess
 from launch_ros.actions import Node
 from nav2_common.launch import ReplaceString
 from sdformat_tools.urdf_generator import UrdfGenerator
-from xmacro.xmacro4sdf import XMLMacro4sdf
+from sdformat_tools.xmacro4sdf import XMLMacro4sdf
 
 
 def generate_launch_description():
@@ -123,30 +122,9 @@ def generate_launch_description():
             parameters=[{"config_file": aft_replace_ros_bridge_params}],
         )
 
-        # Execute service call after spawning robots
-        # https://gazebosim.org/api/gazebo/6.9/levels.html#Runtime-performers
-        set_performer_service = ExecuteProcess(
-            cmd=[
-                "ign",
-                "service",
-                "-s",
-                "/world/default/level/set_performer",
-                "--reqtype",
-                "ignition.msgs.StringMsg",
-                "--reptype",
-                "ignition.msgs.Boolean",
-                "--timeout",
-                "2000",
-                "--req",
-                f'data: "{robot["name"]}"',
-            ],
-            output="screen",
-        )
-
         ld.add_action(spawn_robot)
         ld.add_action(robot_base)
         ld.add_action(robot_state_publisher)
         ld.add_action(robot_ign_bridge)
-        ld.add_action(set_performer_service)
 
     return ld

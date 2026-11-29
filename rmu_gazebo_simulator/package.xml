@@ -27,6 +27,8 @@
 	<depend>rmoss_gz_bridge</depend>
 	<depend>pb2025_robot_description</depend>
 	<depend>sdformat_tools</depend>
+	<exec_depend>rmul_2027_field</exec_depend>
+	<exec_depend>rmul_2027_zones</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>
   <test_depend>ament_cmake_black</test_depend>
