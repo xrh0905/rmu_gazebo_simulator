@@ -27,7 +27,7 @@ rmu_gazebo_simulator 是基于 Gazebo Harmonic 的仿真环境，为 RoboMaster 
 - Python 3.12、`python3-vcstool`
 - `xmacro==1.2.1`（`sdformat_tools` 的 `XMLMacro4sdf` 依赖，运行期生成机器人 SDF 时导入）
 
-本工作站把这些依赖装在常驻 `ros` 容器里，构建与运行都在容器内进行；容器形态见 [`docs/architecture.md`](../../docs/architecture.md)。
+本工作站把这些依赖装在常驻 `ros` 容器里，构建与运行都在容器内进行；容器形态见工作站仓库的 `docs/architecture.md`。
 
 ### 2.2 Import Dependencies
 
@@ -135,7 +135,7 @@ python3 src/rmu_gazebo_simulator/rmu_gazebo_simulator/scripts/referee_web/main.p
 
 `gz_world.yaml` 的默认值为 `rmul_2027`，启动时加载 [rmul_2027_world.sdf](./rmu_gazebo_simulator/resource/worlds/rmul_2027_world.sdf)。该世界包含：
 
-- `model://rmul_2027`：来自 `src/rmul_2027_field` 的官方 STEP 几何模型（`docs/source_cad/RMUL2027_3V3_V1.0.0.stp` 导出的网格），静态放置于原点。
+- `model://rmul_2027`：来自 `src/rmul_2027_field` 的官方 STEP 几何模型（`rmul_2027_field/docs/source_cad/RMUL2027_3V3_V1.0.0.stp` 导出的网格），静态放置于原点。
 - `model://rmul_2027_zones`：启动时生成的 ROI 可视化叠加层（见 3.3）。
 
 坐标约定：内场西南角为原点 `(0,0)`，`+x` 向东、`+y` 向北，内场尺寸 12 m × 8 m。`rmul_2027_field` 通过 `GZ_SIM_RESOURCE_PATH` 暴露给 Gazebo。

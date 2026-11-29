@@ -266,7 +266,7 @@ gz model -m red_standard_robot1 -p                 # x 1.07 -> 2.21 m
 
 # 6. GUI
 ros2 launch rmu_gazebo_simulator bringup_sim.launch.py
-# 截图：/gui/screenshot 服务，见 docs/screenshot.md
+# 截图：/gui/screenshot 服务，见工作站仓库 `docs/screenshot.md`
 ```
 
 镜像层面：
