@@ -40,9 +40,10 @@ def launch_gz(context):
         "true",
     )
 
-    gz_args = []
+    # -r starts the simulation immediately in both GUI and headless modes.
+    gz_args = ["-r"]
     if headless:
-        gz_args += ["-s", "--headless-rendering", "-r"]
+        gz_args += ["-s", "--headless-rendering"]
     gz_args += ["--physics-engine", MESH_COLLISION_ENGINE]
     gz_args.append(world_sdf_path)
     if not headless:
